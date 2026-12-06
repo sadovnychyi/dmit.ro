@@ -135,7 +135,7 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 1.5rem;
+      padding: 1.5rem 1.5rem calc(1.5rem + 5svh);
       background: var(--stage);
       color: var(--fg);
       font-family:
@@ -322,7 +322,7 @@
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem 2.25rem;
+      gap: 0.9rem clamp(0.9rem, 5.5cqi, 2.4rem);
       align-items: end;
     }
 
@@ -340,6 +340,8 @@
       align-items: center;
       gap: 0.28rem;
       height: 1.04rem;
+      flex-wrap: nowrap;
+      white-space: nowrap;
     }
 
     .bar {
@@ -431,11 +433,9 @@
       padding-top: 0.9rem;
       border-top: 1px solid var(--groove-dark);
       box-shadow: inset 0 1px 0 var(--groove-light);
+      container-type: inline-size;
       display: grid;
       gap: 0.25rem;
-      font-size: clamp(0.46rem, 2.35cqi, 0.76rem);
-      line-height: 1.25;
-      letter-spacing: 0.14em;
       color: var(--dim);
       text-shadow: var(--etch);
       user-select: none;
@@ -444,6 +444,9 @@
     .mrz span {
       display: block;
       white-space: pre;
+      font-size: clamp(0.5rem, 3.45cqi, 0.84rem);
+      line-height: 1.25;
+      letter-spacing: 0.15em;
     }
 
     @container (min-width: 31rem) {
@@ -462,6 +465,10 @@
 
       a {
         height: 2.45rem;
+      }
+
+      .mrz span {
+        letter-spacing: 0.34em;
       }
     }
     </style>
