@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>dmit.ro</title>
+  <style>
+  rect {
+    fill: #111;
+  }
+  text {
+    fill: #fafafa;
+  }
+  @media (prefers-color-scheme: dark) {
+    rect {
+      fill: #fafafa;
+    }
+    text {
+      fill: #111;
+    }
+  }
+  </style>
+  <rect width="32" height="32" rx="7" />
+  <text
+    x="16"
+    y="22.5"
+    text-anchor="middle"
+    font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
+    font-size="19"
+    font-weight="600"
+    >d</text
+  >
+</svg>

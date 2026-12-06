@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dmit-ro",
+  "main": "web/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    {
+      "pattern": "dmit.ro",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.dmit.ro",
+      "custom_domain": true
+    }
+  ]
+}
