@@ -10,27 +10,27 @@
     :root {
       --stage-light: radial-gradient(
         ellipse at 50% 30%,
-        #f1f2f6 0%,
-        #d8dae0 75%
+        #eff1f6 0%,
+        #d6d9e0 75%
       );
       --stage-dark: radial-gradient(
         ellipse at 50% 30%,
-        #181920 0%,
-        #08080a 72%
+        #171820 0%,
+        #070709 72%
       );
       --metal-light: linear-gradient(
         135deg,
         #f8f9fc 0%,
-        #e4e6ec 42%,
-        #eff1f6 72%,
-        #d9dce4 100%
+        #e3e6ed 42%,
+        #eef1f7 72%,
+        #d7dbe4 100%
       );
       --metal-dark: linear-gradient(
         135deg,
-        #262830 0%,
-        #15161b 42%,
-        #1e2028 72%,
-        #111216 100%
+        #252730 0%,
+        #14151a 42%,
+        #1d1f28 72%,
+        #101116 100%
       );
       --brush-light: repeating-linear-gradient(
         0deg,
@@ -46,39 +46,47 @@
         transparent 1px,
         transparent 3px
       );
-      --fg-light: #18191e;
-      --fg-dark: #eceef3;
-      --muted-light: #52545e;
-      --muted-dark: #9497a3;
-      --hover-light: rgba(0, 0, 0, 0.055);
-      --hover-dark: rgba(255, 255, 255, 0.065);
+      --fg-light: #16181e;
+      --fg-dark: #edf0f5;
+      --muted-light: #575a66;
+      --muted-dark: #8e92a0;
+      --dim-light: rgba(22, 24, 30, 0.42);
+      --dim-dark: rgba(237, 240, 245, 0.34);
+      --key-bg-light: rgba(0, 0, 0, 0.032);
+      --key-bg-dark: rgba(255, 255, 255, 0.032);
+      --key-hover-light: rgba(0, 0, 0, 0.075);
+      --key-hover-dark: rgba(255, 255, 255, 0.085);
       --groove-dark-l: rgba(0, 0, 0, 0.11);
-      --groove-light-l: rgba(255, 255, 255, 0.75);
-      --groove-dark-d: rgba(0, 0, 0, 0.55);
+      --groove-light-l: rgba(255, 255, 255, 0.78);
+      --groove-dark-d: rgba(0, 0, 0, 0.58);
       --groove-light-d: rgba(255, 255, 255, 0.075);
-      --etch-light: 0 1px 0 rgba(255, 255, 255, 0.7);
-      --etch-dark: 0 1px 0 rgba(0, 0, 0, 0.7);
+      --etch-light: 0 1px 0 rgba(255, 255, 255, 0.72);
+      --etch-dark: 0 1px 0 rgba(0, 0, 0, 0.75);
       --spot-light: rgba(255, 255, 255, 0.65);
       --spot-dark: rgba(255, 255, 255, 0.1);
       --band-light: rgba(255, 255, 255, 0.52);
       --band-dark: rgba(255, 255, 255, 0.085);
-      --rim-hi-light: rgba(255, 255, 255, 0.95);
-      --rim-lo-light: rgba(0, 0, 0, 0.14);
+      --rim-hi-light: rgba(255, 255, 255, 0.96);
+      --rim-lo-light: rgba(0, 0, 0, 0.15);
       --rim-hi-dark: rgba(255, 255, 255, 0.52);
       --rim-lo-dark: rgba(255, 255, 255, 0.07);
-      --inset-hi-light: rgba(255, 255, 255, 0.8);
-      --inset-lo-light: rgba(0, 0, 0, 0.12);
+      --inset-hi-light: rgba(255, 255, 255, 0.82);
+      --inset-lo-light: rgba(0, 0, 0, 0.13);
       --inset-hi-dark: rgba(255, 255, 255, 0.13);
       --inset-lo-dark: rgba(0, 0, 0, 0.65);
       --shadow-light: rgba(15, 18, 28, 0.18);
-      --shadow-dark: rgba(0, 0, 0, 0.72);
+      --shadow-dark: rgba(0, 0, 0, 0.74);
+      --redact-light: rgba(22, 24, 30, 0.14);
+      --redact-dark: rgba(237, 240, 245, 0.14);
 
       --stage: var(--stage-light);
       --metal: var(--metal-light);
       --brush: var(--brush-light);
       --fg: var(--fg-light);
       --muted: var(--muted-light);
-      --hover: var(--hover-light);
+      --dim: var(--dim-light);
+      --key-bg: var(--key-bg-light);
+      --key-hover: var(--key-hover-light);
       --groove-dark: var(--groove-dark-l);
       --groove-light: var(--groove-light-l);
       --etch: var(--etch-light);
@@ -89,6 +97,7 @@
       --inset-hi: var(--inset-hi-light);
       --inset-lo: var(--inset-lo-light);
       --shadow: var(--shadow-light);
+      --redact: var(--redact-light);
 
       @media (prefers-color-scheme: dark) {
         --stage: var(--stage-dark);
@@ -96,7 +105,9 @@
         --brush: var(--brush-dark);
         --fg: var(--fg-dark);
         --muted: var(--muted-dark);
-        --hover: var(--hover-dark);
+        --dim: var(--dim-dark);
+        --key-bg: var(--key-bg-dark);
+        --key-hover: var(--key-hover-dark);
         --groove-dark: var(--groove-dark-d);
         --groove-light: var(--groove-light-d);
         --etch: var(--etch-dark);
@@ -107,6 +118,7 @@
         --inset-hi: var(--inset-hi-dark);
         --inset-lo: var(--inset-lo-dark);
         --shadow: var(--shadow-dark);
+        --redact: var(--redact-dark);
       }
 
       color-scheme: light dark;
@@ -134,12 +146,12 @@
 
     .stage {
       width: 100%;
-      max-width: 38rem;
+      max-width: 38.5rem;
       container-type: inline-size;
     }
 
     .card {
-      --mx: 28%;
+      --mx: 26%;
       --my: 18%;
       --gx: 35%;
       --gy: 35%;
@@ -151,14 +163,14 @@
 
       position: relative;
       display: grid;
-      gap: 1.75rem;
-      padding: 2rem;
-      border-radius: 0.9rem;
+      gap: 1.35rem;
+      padding: 1.65rem 1.75rem 1.4rem;
+      border-radius: 1.1rem;
       background-image: var(--brush), var(--metal);
       box-shadow:
         inset 0 1px 0 var(--inset-hi),
         inset 0 -1px 0 var(--inset-lo),
-        var(--sx) var(--sy) 44px -10px var(--shadow),
+        var(--sx) var(--sy) 46px -10px var(--shadow),
         0 2px 6px -1px var(--shadow);
       transform-style: preserve-3d;
     }
@@ -224,22 +236,25 @@
       mask-composite: exclude;
     }
 
-    .identity,
-    nav {
+    .card > * {
       position: relative;
       z-index: 1;
     }
 
-    .identity {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.5rem;
+    .mono {
+      font-family:
+        ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
-    hgroup {
-      display: grid;
-      gap: 0.45rem;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--groove-dark);
+      box-shadow: 0 1px 0 var(--groove-light);
     }
 
     h1 {
@@ -248,24 +263,124 @@
     }
 
     .wordmark {
-      height: 2.6rem;
+      height: 1.95rem;
       width: auto;
       display: block;
-      filter: drop-shadow(var(--etch));
     }
 
-    .name {
-      margin: 0;
-      font-size: 0.92rem;
-      letter-spacing: 0.015em;
-      color: var(--muted);
+    .authority {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .doc-code {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
       text-shadow: var(--etch);
     }
 
-    nav {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--groove-dark);
-      box-shadow: inset 0 1px 0 var(--groove-light);
+    .epass {
+      width: 1.35rem;
+      height: auto;
+      display: block;
+      color: var(--dim);
+    }
+
+    .fields {
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.24rem;
+      min-width: 0;
+    }
+
+    .label {
+      font-size: 0.62rem;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-shadow: var(--etch);
+    }
+
+    .holder {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 560;
+      letter-spacing: 0.015em;
+      color: var(--fg);
+      text-shadow: var(--etch);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.25rem;
+      align-items: end;
+    }
+
+    .value {
+      font-size: 0.84rem;
+      line-height: 1.04rem;
+      letter-spacing: 0.1em;
+      color: var(--fg);
+      opacity: 0.86;
+      text-shadow: var(--etch);
+    }
+
+    .redacted {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      height: 1.04rem;
+    }
+
+    .bar {
+      display: inline-block;
+      height: 0.56rem;
+      border-radius: 0.14rem;
+      background: var(--redact);
+      box-shadow: inset 0 1px 0 var(--groove-dark);
+    }
+
+    .email-svg {
+      height: 1.04rem;
+      width: auto;
+      display: block;
+      fill: var(--fg);
+      opacity: 0.86;
+      filter: drop-shadow(var(--etch));
+    }
+
+    .dock {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      height: 1rem;
+    }
+
+    .readout {
+      font-size: 0.7rem;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: var(--etch);
     }
 
     ul {
@@ -273,33 +388,28 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 0.15rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
     }
 
-    a,
-    .contact {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.42rem 0.65rem;
-      margin: 0 -0.65rem;
-      border-radius: 0.45rem;
+    a {
+      display: grid;
+      place-items: center;
+      height: 2.55rem;
+      border-radius: 0.5rem;
       color: var(--muted);
+      background: var(--key-bg);
+      border: 1px solid var(--groove-dark);
+      box-shadow: inset 0 1px 0 var(--groove-light);
       text-decoration: none;
-      font-size: 0.9rem;
-      letter-spacing: 0.01em;
       transition:
         background-color 140ms ease,
-        color 140ms ease;
+        color 140ms ease,
+        border-color 140ms ease;
     }
 
-    .contact {
-      width: fit-content;
-    }
-
-    a:hover,
-    .contact:hover {
-      background: var(--hover);
+    a:hover {
+      background: var(--key-hover);
       color: var(--fg);
     }
 
@@ -310,47 +420,48 @@
     }
 
     .icon {
-      width: 1.05rem;
-      height: 1.05rem;
-      flex: none;
-      fill: currentColor;
-      opacity: 0.85;
-      transition: opacity 140ms ease;
-    }
-
-    a:hover .icon,
-    .contact:hover .icon {
-      opacity: 1;
-    }
-
-    .email-svg {
-      height: 1.05rem;
+      height: 1.08rem;
       width: auto;
       display: block;
       fill: currentColor;
     }
 
+    .mrz {
+      margin: 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--groove-dark);
+      box-shadow: inset 0 1px 0 var(--groove-light);
+      display: grid;
+      gap: 0.25rem;
+      font-size: clamp(0.46rem, 2.35cqi, 0.76rem);
+      line-height: 1.25;
+      letter-spacing: 0.14em;
+      color: var(--dim);
+      text-shadow: var(--etch);
+      user-select: none;
+    }
+
+    .mrz span {
+      display: block;
+      white-space: pre;
+    }
+
     @container (min-width: 31rem) {
       .card {
-        grid-template-columns: 1fr 13.5rem;
-        gap: 2.25rem;
-        padding: 2.35rem 2.5rem;
-        min-height: 21.5rem;
+        padding: 1.9rem 2.2rem 1.6rem;
+        gap: 1.45rem;
       }
 
       .wordmark {
-        height: 2.95rem;
+        height: 2.15rem;
       }
 
-      nav {
-        padding-top: 0;
-        padding-left: 2rem;
-        border-top: 0;
-        border-left: 1px solid var(--groove-dark);
-        box-shadow: inset 1px 0 0 var(--groove-light);
-        align-self: stretch;
-        display: grid;
-        align-content: center;
+      ul {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+
+      a {
+        height: 2.45rem;
       }
     }
     </style>
@@ -358,57 +469,121 @@
   <body>
     <main class="stage">
       <article class="card">
-        <header class="identity">
-          <hgroup>
-            <h1 aria-label="dmit.ro">
-              <svg
-                class="wordmark"
-                viewBox="0 0 662 230"
-                fill="currentColor"
-                role="img"
-                aria-label="dmit.ro"
-              >
-                <path
-                  fill-opacity="0.18"
-                  d="M284.49 70H309.03L317.33 109.06L305.06 166.77ZM308.83 175.5H333.37L324.33 218H299.8Z"
-                />
-                <path
-                  d="M90 12H114V170H90V163.82A52 52 0 1 1 90 76.18ZM62 92A28 28 0 1 0 62 148A28 28 0 1 0 62 92ZM132 70H156V72.05A42 42 0 0 1 204 80.61A42 42 0 0 1 276 110V170H252V110A18 18 0 0 0 216 110V170H192V110A18 18 0 0 0 156 110V170H132ZM331.26 70H355.79L334.54 170H310ZM341.3 22.77L364.77 27.76L359.78 51.23L336.31 46.24ZM385 41.1L409 36V70H429V92H409V170H385V92H362.61L367.29 70H385ZM448 144A14 14 0 1 1 448 172A14 14 0 1 1 448 144ZM480 70H504V75.29A50 50 0 0 1 540 69.01V94A26 26 0 0 0 504 118V170H480ZM600 68A52 52 0 1 1 600 172A52 52 0 1 1 600 68ZM600 92A28 28 0 1 0 600 148A28 28 0 1 0 600 92Z"
-                />
-              </svg>
-            </h1>
-            <p class="name">Dmytro Sadovnychyi</p>
-          </hgroup>
-          <span class="contact">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
-              ><path
-                d="M2 5.75A2.75 2.75 0 0 1 4.75 3h14.5A2.75 2.75 0 0 1 22 5.75v12.5A2.75 2.75 0 0 1 19.25 21H4.75A2.75 2.75 0 0 1 2 18.25V5.75zm2.75-1.25c-.55 0-1.02.35-1.19.85L12 11.4l8.44-6.05a1.25 1.25 0 0 0-1.19-.85H4.75zm15.75 2.66-8.06 5.77a.75.75 0 0 1-.88 0L3.5 7.16v11.09c0 .69.56 1.25 1.25 1.25h14.5c.69 0 1.25-.56 1.25-1.25V7.16z"
-              /></svg
-            >
+        <header class="topbar">
+          <h1 aria-label="dmit.ro">
             <svg
-              class="email-svg"
-              viewBox="0 0 75.1 17.9"
+              class="wordmark"
+              viewBox="0 0 662 230"
+              fill="currentColor"
               role="img"
-              aria-label="Email"
-              ><path
-                d="M1.3 14.7L1.3 3.5L2.6 3.5L2.6 7.9L2.7 7.9Q3.0 7.3 3.6 6.9Q4.1 6.6 5.0 6.6Q5.9 6.6 6.5 6.9Q7.2 7.2 7.5 7.9Q7.8 8.6 7.8 9.5L7.8 14.7L6.5 14.7L6.5 9.8Q6.5 8.7 6.1 8.2Q5.6 7.7 4.7 7.7Q4.0 7.7 3.5 8.0Q3.1 8.2 2.8 8.8Q2.6 9.3 2.6 10.0L2.6 14.7ZM9.9 14.7L9.9 6.7L11.2 6.7L11.2 14.7ZM10.6 5.2Q10.2 5.2 10.0 4.9Q9.7 4.6 9.7 4.3Q9.7 3.9 10.0 3.6Q10.2 3.4 10.6 3.4Q11.0 3.4 11.2 3.6Q11.5 3.9 11.5 4.3Q11.5 4.6 11.2 4.9Q11.0 5.2 10.6 5.2ZM19.5 16.4Q18.1 16.4 16.9 16.0Q15.8 15.6 15.0 14.8Q14.1 13.9 13.7 12.8Q13.3 11.7 13.3 10.2Q13.3 8.9 13.7 7.7Q14.2 6.6 15.0 5.8Q15.8 4.9 16.9 4.5Q18.0 4.0 19.4 4.0Q21.2 4.0 22.5 4.7Q23.8 5.4 24.6 6.7Q25.4 7.9 25.4 9.5Q25.4 10.7 25.0 11.6Q24.7 12.5 24.0 13.0Q23.4 13.5 22.6 13.5Q21.9 13.5 21.5 13.1Q21.0 12.8 20.9 12.3L20.9 12.2L20.8 12.2Q20.6 12.8 20.1 13.1Q19.6 13.4 19.0 13.4Q18.2 13.4 17.6 13.0Q17.0 12.6 16.7 11.9Q16.4 11.2 16.4 10.2Q16.4 9.3 16.7 8.6Q17.0 8.0 17.6 7.6Q18.2 7.2 19.0 7.2Q19.5 7.2 20.0 7.5Q20.5 7.7 20.7 8.2L20.8 8.2L20.8 7.3L21.9 7.3L21.9 11.7Q21.9 12.1 22.2 12.3Q22.4 12.5 22.8 12.5Q23.2 12.5 23.6 12.1Q23.9 11.8 24.1 11.1Q24.3 10.4 24.3 9.5Q24.3 8.1 23.7 7.1Q23.0 6.1 21.9 5.5Q20.8 5.0 19.3 5.0Q18.2 5.0 17.3 5.4Q16.4 5.8 15.7 6.5Q15.1 7.2 14.7 8.1Q14.3 9.1 14.3 10.3Q14.3 11.9 15.0 13.0Q15.6 14.2 16.8 14.8Q18.0 15.5 19.5 15.5Q20.1 15.5 20.5 15.4Q21.0 15.4 21.4 15.3Q21.8 15.2 22.0 15.1L22.0 16.1Q21.5 16.2 20.9 16.3Q20.2 16.4 19.5 16.4ZM19.1 12.3Q19.9 12.3 20.3 11.8Q20.8 11.2 20.8 10.3Q20.8 9.3 20.3 8.8Q19.9 8.2 19.1 8.2Q18.6 8.2 18.3 8.4Q17.9 8.7 17.7 9.2Q17.6 9.6 17.6 10.3Q17.6 10.9 17.7 11.4Q17.9 11.9 18.3 12.1Q18.6 12.3 19.1 12.3ZM30.1 14.8Q29.1 14.8 28.3 14.3Q27.5 13.8 27.1 12.9Q26.7 11.9 26.7 10.7Q26.7 9.4 27.1 8.5Q27.5 7.6 28.3 7.1Q29.1 6.6 30.1 6.6Q30.6 6.6 31.1 6.7Q31.6 6.9 32.0 7.2Q32.4 7.5 32.6 8.0L32.7 8.0L32.7 3.5L34.0 3.5L34.0 14.7L32.7 14.7L32.7 13.4L32.6 13.4Q32.3 13.9 32.0 14.2Q31.6 14.5 31.1 14.7Q30.6 14.8 30.1 14.8ZM30.4 13.7Q31.1 13.7 31.6 13.3Q32.2 13.0 32.4 12.3Q32.7 11.6 32.7 10.7Q32.7 9.8 32.4 9.1Q32.2 8.4 31.6 8.1Q31.1 7.7 30.4 7.7Q29.6 7.7 29.1 8.1Q28.6 8.4 28.3 9.1Q28.0 9.8 28.0 10.7Q28.0 11.6 28.3 12.3Q28.6 13.0 29.1 13.3Q29.6 13.7 30.4 13.7ZM36.2 14.7L36.2 6.7L37.5 6.7L37.5 7.9L37.6 7.9Q37.9 7.3 38.4 6.9Q39.0 6.6 39.8 6.6Q40.3 6.6 40.8 6.7Q41.2 6.9 41.5 7.2Q41.8 7.5 42.0 8.0L42.1 8.0Q42.3 7.5 42.7 7.2Q43.1 6.9 43.5 6.7Q44.0 6.6 44.6 6.6Q45.4 6.6 45.9 6.9Q46.5 7.2 46.8 7.7Q47.1 8.3 47.1 9.2L47.1 14.7L45.8 14.7L45.8 9.5Q45.8 8.9 45.6 8.5Q45.5 8.1 45.1 7.9Q44.7 7.7 44.1 7.7Q43.6 7.7 43.2 7.9Q42.8 8.2 42.5 8.6Q42.3 9.0 42.3 9.6L42.3 14.7L41.0 14.7L41.0 9.3Q41.0 8.8 40.8 8.4Q40.6 8.1 40.2 7.9Q39.8 7.7 39.3 7.7Q38.8 7.7 38.4 8.0Q38.0 8.2 37.7 8.7Q37.5 9.2 37.5 9.7L37.5 14.7ZM49.2 14.7L49.2 6.7L50.5 6.7L50.5 14.7ZM49.9 5.2Q49.5 5.2 49.2 4.9Q49.0 4.6 49.0 4.3Q49.0 3.9 49.2 3.6Q49.5 3.4 49.9 3.4Q50.2 3.4 50.5 3.6Q50.8 3.9 50.8 4.3Q50.8 4.6 50.5 4.9Q50.2 5.2 49.9 5.2ZM55.5 14.8Q54.3 14.8 53.8 14.3Q53.2 13.8 53.2 12.6L53.2 7.8L51.9 7.8L51.9 6.7L53.2 6.7L53.2 4.6L54.5 4.6L54.5 6.7L56.3 6.7L56.3 7.8L54.5 7.8L54.5 12.3Q54.5 13.0 54.8 13.3Q55.1 13.6 55.7 13.6Q55.9 13.6 56.0 13.6Q56.1 13.6 56.3 13.6L56.3 14.7Q56.1 14.7 55.9 14.7Q55.7 14.8 55.5 14.8ZM59.0 14.8Q58.6 14.8 58.4 14.5Q58.1 14.2 58.1 13.8Q58.1 13.4 58.4 13.1Q58.6 12.8 59.0 12.8Q59.4 12.8 59.7 13.1Q60.0 13.4 60.0 13.8Q60.0 14.2 59.7 14.5Q59.4 14.8 59.0 14.8ZM62.2 14.7L62.2 6.7L63.5 6.7L63.5 7.9L63.7 7.9Q63.9 7.3 64.4 6.9Q65.0 6.6 65.8 6.6Q66.0 6.6 66.2 6.6Q66.3 6.6 66.4 6.6L66.4 7.9Q66.2 7.8 66.1 7.8Q65.9 7.8 65.6 7.8Q65.0 7.8 64.6 8.0Q64.1 8.3 63.8 8.7Q63.5 9.2 63.5 9.7L63.5 14.7ZM70.9 14.8Q69.7 14.8 68.9 14.3Q68.1 13.8 67.6 12.9Q67.2 12.0 67.2 10.7Q67.2 9.4 67.6 8.5Q68.1 7.5 68.9 7.1Q69.7 6.6 70.9 6.6Q72.0 6.6 72.8 7.1Q73.6 7.5 74.1 8.5Q74.5 9.4 74.5 10.7Q74.5 12.0 74.1 12.9Q73.6 13.8 72.8 14.3Q72.0 14.8 70.9 14.8ZM70.9 13.7Q71.6 13.7 72.1 13.3Q72.7 13.0 72.9 12.3Q73.2 11.6 73.2 10.7Q73.2 9.7 72.9 9.1Q72.7 8.4 72.1 8.0Q71.6 7.7 70.9 7.7Q70.1 7.7 69.6 8.0Q69.0 8.4 68.8 9.1Q68.5 9.7 68.5 10.7Q68.5 11.6 68.8 12.3Q69.0 13.0 69.6 13.3Q70.1 13.7 70.9 13.7Z"
-              /></svg
+              aria-label="dmit.ro"
             >
-          </span>
+              <path
+                fill-opacity="0.25"
+                d="M284.49 70H309.03L317.33 109.06L305.06 166.77ZM308.83 175.5H333.37L324.33 218H299.8Z"
+              />
+              <path
+                d="M90 12H114V170H90V163.82A52 52 0 1 1 90 76.18ZM62 92A28 28 0 1 0 62 148A28 28 0 1 0 62 92ZM132 70H156V72.05A42 42 0 0 1 204 80.61A42 42 0 0 1 276 110V170H252V110A18 18 0 0 0 216 110V170H192V110A18 18 0 0 0 156 110V170H132ZM331.26 70H355.79L334.54 170H310ZM341.3 22.77L364.77 27.76L359.78 51.23L336.31 46.24ZM385 41.1L409 36V70H429V92H409V170H385V92H362.61L367.29 70H385ZM448 144A14 14 0 1 1 448 172A14 14 0 1 1 448 144ZM480 70H504V75.29A50 50 0 0 1 540 69.01V94A26 26 0 0 0 504 118V170H480ZM600 68A52 52 0 1 1 600 172A52 52 0 1 1 600 68ZM600 92A28 28 0 1 0 600 148A28 28 0 1 0 600 92Z"
+              />
+            </svg>
+          </h1>
+          <div class="authority">
+            <span class="doc-code mono">ID-42</span>
+            <svg
+              class="epass"
+              viewBox="0 0 28 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <rect x="1" y="1" width="26" height="16" rx="2" />
+              <line x1="1" y1="9" x2="9.5" y2="9" />
+              <line x1="18.5" y1="9" x2="27" y2="9" />
+              <circle cx="14" cy="9" r="4.5" />
+            </svg>
+          </div>
         </header>
-        <nav aria-label="Links">
+
+        <section class="fields" aria-label="Identity">
+          <div class="field">
+            <span class="label mono">Holder</span>
+            <p class="holder">Dmytro Sadovnychyi</p>
+          </div>
+          <div class="meta-row">
+            <div class="field">
+              <span class="label mono">Contact</span>
+              <svg
+                class="email-svg"
+                viewBox="0 0 75.1 17.9"
+                role="img"
+                aria-label="Email"
+                ><path
+                  d="M1.3 14.7L1.3 3.5L2.6 3.5L2.6 7.9L2.7 7.9Q3.0 7.3 3.6 6.9Q4.1 6.6 5.0 6.6Q5.9 6.6 6.5 6.9Q7.2 7.2 7.5 7.9Q7.8 8.6 7.8 9.5L7.8 14.7L6.5 14.7L6.5 9.8Q6.5 8.7 6.1 8.2Q5.6 7.7 4.7 7.7Q4.0 7.7 3.5 8.0Q3.1 8.2 2.8 8.8Q2.6 9.3 2.6 10.0L2.6 14.7ZM9.9 14.7L9.9 6.7L11.2 6.7L11.2 14.7ZM10.6 5.2Q10.2 5.2 10.0 4.9Q9.7 4.6 9.7 4.3Q9.7 3.9 10.0 3.6Q10.2 3.4 10.6 3.4Q11.0 3.4 11.2 3.6Q11.5 3.9 11.5 4.3Q11.5 4.6 11.2 4.9Q11.0 5.2 10.6 5.2ZM19.5 16.4Q18.1 16.4 16.9 16.0Q15.8 15.6 15.0 14.8Q14.1 13.9 13.7 12.8Q13.3 11.7 13.3 10.2Q13.3 8.9 13.7 7.7Q14.2 6.6 15.0 5.8Q15.8 4.9 16.9 4.5Q18.0 4.0 19.4 4.0Q21.2 4.0 22.5 4.7Q23.8 5.4 24.6 6.7Q25.4 7.9 25.4 9.5Q25.4 10.7 25.0 11.6Q24.7 12.5 24.0 13.0Q23.4 13.5 22.6 13.5Q21.9 13.5 21.5 13.1Q21.0 12.8 20.9 12.3L20.9 12.2L20.8 12.2Q20.6 12.8 20.1 13.1Q19.6 13.4 19.0 13.4Q18.2 13.4 17.6 13.0Q17.0 12.6 16.7 11.9Q16.4 11.2 16.4 10.2Q16.4 9.3 16.7 8.6Q17.0 8.0 17.6 7.6Q18.2 7.2 19.0 7.2Q19.5 7.2 20.0 7.5Q20.5 7.7 20.7 8.2L20.8 8.2L20.8 7.3L21.9 7.3L21.9 11.7Q21.9 12.1 22.2 12.3Q22.4 12.5 22.8 12.5Q23.2 12.5 23.6 12.1Q23.9 11.8 24.1 11.1Q24.3 10.4 24.3 9.5Q24.3 8.1 23.7 7.1Q23.0 6.1 21.9 5.5Q20.8 5.0 19.3 5.0Q18.2 5.0 17.3 5.4Q16.4 5.8 15.7 6.5Q15.1 7.2 14.7 8.1Q14.3 9.1 14.3 10.3Q14.3 11.9 15.0 13.0Q15.6 14.2 16.8 14.8Q18.0 15.5 19.5 15.5Q20.1 15.5 20.5 15.4Q21.0 15.4 21.4 15.3Q21.8 15.2 22.0 15.1L22.0 16.1Q21.5 16.2 20.9 16.3Q20.2 16.4 19.5 16.4ZM19.1 12.3Q19.9 12.3 20.3 11.8Q20.8 11.2 20.8 10.3Q20.8 9.3 20.3 8.8Q19.9 8.2 19.1 8.2Q18.6 8.2 18.3 8.4Q17.9 8.7 17.7 9.2Q17.6 9.6 17.6 10.3Q17.6 10.9 17.7 11.4Q17.9 11.9 18.3 12.1Q18.6 12.3 19.1 12.3ZM30.1 14.8Q29.1 14.8 28.3 14.3Q27.5 13.8 27.1 12.9Q26.7 11.9 26.7 10.7Q26.7 9.4 27.1 8.5Q27.5 7.6 28.3 7.1Q29.1 6.6 30.1 6.6Q30.6 6.6 31.1 6.7Q31.6 6.9 32.0 7.2Q32.4 7.5 32.6 8.0L32.7 8.0L32.7 3.5L34.0 3.5L34.0 14.7L32.7 14.7L32.7 13.4L32.6 13.4Q32.3 13.9 32.0 14.2Q31.6 14.5 31.1 14.7Q30.6 14.8 30.1 14.8ZM30.4 13.7Q31.1 13.7 31.6 13.3Q32.2 13.0 32.4 12.3Q32.7 11.6 32.7 10.7Q32.7 9.8 32.4 9.1Q32.2 8.4 31.6 8.1Q31.1 7.7 30.4 7.7Q29.6 7.7 29.1 8.1Q28.6 8.4 28.3 9.1Q28.0 9.8 28.0 10.7Q28.0 11.6 28.3 12.3Q28.6 13.0 29.1 13.3Q29.6 13.7 30.4 13.7ZM36.2 14.7L36.2 6.7L37.5 6.7L37.5 7.9L37.6 7.9Q37.9 7.3 38.4 6.9Q39.0 6.6 39.8 6.6Q40.3 6.6 40.8 6.7Q41.2 6.9 41.5 7.2Q41.8 7.5 42.0 8.0L42.1 8.0Q42.3 7.5 42.7 7.2Q43.1 6.9 43.5 6.7Q44.0 6.6 44.6 6.6Q45.4 6.6 45.9 6.9Q46.5 7.2 46.8 7.7Q47.1 8.3 47.1 9.2L47.1 14.7L45.8 14.7L45.8 9.5Q45.8 8.9 45.6 8.5Q45.5 8.1 45.1 7.9Q44.7 7.7 44.1 7.7Q43.6 7.7 43.2 7.9Q42.8 8.2 42.5 8.6Q42.3 9.0 42.3 9.6L42.3 14.7L41.0 14.7L41.0 9.3Q41.0 8.8 40.8 8.4Q40.6 8.1 40.2 7.9Q39.8 7.7 39.3 7.7Q38.8 7.7 38.4 8.0Q38.0 8.2 37.7 8.7Q37.5 9.2 37.5 9.7L37.5 14.7ZM49.2 14.7L49.2 6.7L50.5 6.7L50.5 14.7ZM49.9 5.2Q49.5 5.2 49.2 4.9Q49.0 4.6 49.0 4.3Q49.0 3.9 49.2 3.6Q49.5 3.4 49.9 3.4Q50.2 3.4 50.5 3.6Q50.8 3.9 50.8 4.3Q50.8 4.6 50.5 4.9Q50.2 5.2 49.9 5.2ZM55.5 14.8Q54.3 14.8 53.8 14.3Q53.2 13.8 53.2 12.6L53.2 7.8L51.9 7.8L51.9 6.7L53.2 6.7L53.2 4.6L54.5 4.6L54.5 6.7L56.3 6.7L56.3 7.8L54.5 7.8L54.5 12.3Q54.5 13.0 54.8 13.3Q55.1 13.6 55.7 13.6Q55.9 13.6 56.0 13.6Q56.1 13.6 56.3 13.6L56.3 14.7Q56.1 14.7 55.9 14.7Q55.7 14.8 55.5 14.8ZM59.0 14.8Q58.6 14.8 58.4 14.5Q58.1 14.2 58.1 13.8Q58.1 13.4 58.4 13.1Q58.6 12.8 59.0 12.8Q59.4 12.8 59.7 13.1Q60.0 13.4 60.0 13.8Q60.0 14.2 59.7 14.5Q59.4 14.8 59.0 14.8ZM62.2 14.7L62.2 6.7L63.5 6.7L63.5 7.9L63.7 7.9Q63.9 7.3 64.4 6.9Q65.0 6.6 65.8 6.6Q66.0 6.6 66.2 6.6Q66.3 6.6 66.4 6.6L66.4 7.9Q66.2 7.8 66.1 7.8Q65.9 7.8 65.6 7.8Q65.0 7.8 64.6 8.0Q64.1 8.3 63.8 8.7Q63.5 9.2 63.5 9.7L63.5 14.7ZM70.9 14.8Q69.7 14.8 68.9 14.3Q68.1 13.8 67.6 12.9Q67.2 12.0 67.2 10.7Q67.2 9.4 67.6 8.5Q68.1 7.5 68.9 7.1Q69.7 6.6 70.9 6.6Q72.0 6.6 72.8 7.1Q73.6 7.5 74.1 8.5Q74.5 9.4 74.5 10.7Q74.5 12.0 74.1 12.9Q73.6 13.8 72.8 14.3Q72.0 14.8 70.9 14.8ZM70.9 13.7Q71.6 13.7 72.1 13.3Q72.7 13.0 72.9 12.3Q73.2 11.6 73.2 10.7Q73.2 9.7 72.9 9.1Q72.7 8.4 72.1 8.0Q71.6 7.7 70.9 7.7Q70.1 7.7 69.6 8.0Q69.0 8.4 68.8 9.1Q68.5 9.7 68.5 10.7Q68.5 11.6 68.8 12.3Q69.0 13.0 69.6 13.3Q70.1 13.7 70.9 13.7Z"
+                /></svg
+              >
+            </div>
+            <div class="field">
+              <span class="label mono">Origin</span>
+              <span class="value mono">UKR</span>
+            </div>
+            <div class="field" aria-hidden="true">
+              <span class="label mono">DOB</span>
+              <span class="redacted mono">
+                <span class="bar" style="width: 2.1rem;"></span>
+                <span class="bar" style="width: 1.05rem;"></span>
+                <span class="bar" style="width: 1.05rem;"></span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <nav class="dock" aria-label="Links">
+          <div class="dock-head">
+            <span class="label mono">Endpoints</span>
+            <span class="readout mono" id="readout" aria-live="polite"></span>
+          </div>
           <ul id="links"></ul>
         </nav>
+
+        <footer class="mrz mono" aria-hidden="true">
+          <span
+            >IDUKRSADOVNYCHYI&lt;&lt;DMYTRO&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span
+          >
+          <span
+            >DMITRO042&lt;UKRXXXXXX&lt;XXXXXX&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;42</span
+          >
+        </footer>
       </article>
     </main>
     <script>
+    const links = document.getElementById('links')
+    const readout = document.getElementById('readout')
+
+    const showLink = e => {
+      const a = e.target.closest('a')
+      if (!a) return
+      readout.textContent = `${a.dataset.label} · ${a.dataset.href}`
+    }
+
+    const clearLink = () => {
+      readout.textContent = ''
+    }
+
+    links.addEventListener('pointerover', showLink)
+    links.addEventListener('focusin', showLink)
+    links.addEventListener('pointerleave', clearLink)
+    links.addEventListener('focusout', e => {
+      if (!links.contains(e.relatedTarget)) clearLink()
+    })
+
     if (
       matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover)')
         .matches
     ) {
       const stage = document.querySelector('.stage')
       const card = document.querySelector('.card')
-      const rest = {x: 0.28, y: 0.18, tx: 0, ty: 0, a: 0}
+      const rest = {x: 0.26, y: 0.18, tx: 0, ty: 0, a: 0}
       const cur = {...rest}
       const tgt = {...rest}
       let raf = 0
