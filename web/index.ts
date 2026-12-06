@@ -50,7 +50,7 @@ const EMAIL_BLOCKS = [
 
 const ANSI_CARD = [
   '',
-  '  \x1b[1mdmit\x1b[0m\x1b[2m.ro\x1b[0m  \x1b[2m— Dmytro Sadovnychyi\x1b[0m',
+  '  \x1b[1mdmit.ro\x1b[0m  \x1b[2m— Dmytro Sadovnychyi\x1b[0m',
   '  \x1b[2m─────────────────────────────────────────────\x1b[0m',
   ...LINKS.map(
     ([label, href]) => `  \x1b[32m${label.padEnd(16)}\x1b[0m ${href}`,
