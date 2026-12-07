@@ -71,9 +71,16 @@ const ANSI_CARD = [
   '',
 ].join('\n')
 
+const slugOf = (label: string): string =>
+  label.toLowerCase().replace(/\s+/g, '')
+
+const REDIRECTS = new Map<string, string>(
+  LINKS.map(([label, href]) => [`/${slugOf(label)}`, href]),
+)
+
 const LINKS_HTML = LINKS.map(
   ([label, href, d, vb = '0 0 24 24']) =>
-    `<li><a href="${href}" aria-label="${label}" title="${label}" data-label="${label}" data-href="${href.replace(/^https?:\/\/(www\.)?/, '')}"><svg class="icon" viewBox="${vb}" aria-hidden="true"><path d="${d}"/></svg></a></li>`,
+    `<li><a href="/${slugOf(label)}" aria-label="${label}" title="${label}" data-label="${label}" data-href="${href.replace(/^https?:\/\/(www\.)?/, '')}"><svg class="icon" viewBox="${vb}" aria-hidden="true"><path d="${d}"/></svg></a></li>`,
 ).join('')
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -147,6 +154,15 @@ export default {
       return withSecurityHeaders(rewritten, {
         'Content-Security-Policy': `script-src 'nonce-${nonce}' 'strict-dynamic' https: http: 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'`,
         Vary: 'User-Agent, Accept',
+      })
+    }
+
+    const path = url.pathname.replace(/\/+$/, '').toLowerCase()
+    const target = REDIRECTS.get(path)
+    if (target) {
+      console.log({event: 'click', slug: path.slice(1), target})
+      return withSecurityHeaders(Response.redirect(target, 302), {
+        'Cache-Control': 'no-store',
       })
     }
 
