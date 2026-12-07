@@ -94,7 +94,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 
 function withSecurityHeaders(
   res: Response,
-  extra?: Record<string, string>,
+  extra?: Record<string, string | null>,
 ): Response {
   const headers = new Headers(res.headers)
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
@@ -102,7 +102,11 @@ function withSecurityHeaders(
   }
   if (extra) {
     for (const [k, v] of Object.entries(extra)) {
-      headers.set(k, v)
+      if (v === null) {
+        headers.delete(k)
+      } else {
+        headers.set(k, v)
+      }
     }
   }
   return new Response(res.body, {status: res.status, headers})
@@ -138,7 +142,9 @@ export default {
       const nonce = btoa(
         String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))),
       )
-      const res = await env.ASSETS.fetch(request)
+      const res = await env.ASSETS.fetch(
+        new Request(url, {method: request.method}),
+      )
       const rewritten = new HTMLRewriter()
         .on('#links', {
           element(el) {
@@ -152,7 +158,9 @@ export default {
         })
         .transform(res)
       return withSecurityHeaders(rewritten, {
+        'Cache-Control': 'no-store',
         'Content-Security-Policy': `script-src 'nonce-${nonce}' 'strict-dynamic' https: http: 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'`,
+        ETag: null,
         Vary: 'User-Agent, Accept',
       })
     }
