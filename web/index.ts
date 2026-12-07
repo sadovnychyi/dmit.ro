@@ -76,6 +76,31 @@ const LINKS_HTML = LINKS.map(
     `<li><a href="${href}" aria-label="${label}" title="${label}" data-label="${label}" data-href="${href.replace(/^https?:\/\/(www\.)?/, '')}"><svg class="icon" viewBox="${vb}" aria-hidden="true"><path d="${d}"/></svg></a></li>`,
 ).join('')
 
+const SECURITY_HEADERS: Record<string, string> = {
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Permissions-Policy': 'camera=(), geolocation=(), microphone=()',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+}
+
+function withSecurityHeaders(
+  res: Response,
+  extra?: Record<string, string>,
+): Response {
+  const headers = new Headers(res.headers)
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(k, v)
+  }
+  if (extra) {
+    for (const [k, v] of Object.entries(extra)) {
+      headers.set(k, v)
+    }
+  }
+  return new Response(res.body, {status: res.status, headers})
+}
+
 function wantsCliText(request: Request): boolean {
   const accept = request.headers.get('accept') ?? ''
   if (accept.includes('text/html')) return false
@@ -90,18 +115,22 @@ export default {
     const url = new URL(request.url)
     if (url.hostname === 'www.dmit.ro') {
       url.hostname = 'dmit.ro'
-      return Response.redirect(url.toString(), 301)
+      return withSecurityHeaders(Response.redirect(url.toString(), 301))
     }
 
     if (url.pathname === '/') {
       if (wantsCliText(request)) {
         return new Response(ANSI_CARD, {
           headers: {
+            ...SECURITY_HEADERS,
             'Content-Type': 'text/plain; charset=utf-8',
             Vary: 'User-Agent, Accept',
           },
         })
       }
+      const nonce = btoa(
+        String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))),
+      )
       const res = await env.ASSETS.fetch(request)
       const rewritten = new HTMLRewriter()
         .on('#links', {
@@ -109,12 +138,18 @@ export default {
             el.prepend(LINKS_HTML, {html: true})
           },
         })
+        .on('script', {
+          element(el) {
+            el.setAttribute('nonce', nonce)
+          },
+        })
         .transform(res)
-      const headers = new Headers(rewritten.headers)
-      headers.set('Vary', 'User-Agent, Accept')
-      return new Response(rewritten.body, {status: rewritten.status, headers})
+      return withSecurityHeaders(rewritten, {
+        'Content-Security-Policy': `script-src 'nonce-${nonce}' 'strict-dynamic' https: http: 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'`,
+        Vary: 'User-Agent, Accept',
+      })
     }
 
-    return env.ASSETS.fetch(request)
+    return withSecurityHeaders(await env.ASSETS.fetch(request))
   },
 }
