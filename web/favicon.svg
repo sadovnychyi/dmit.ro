@@ -1,29 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>dmit.ro</title>
-  <style>
-  rect {
-    fill: #111;
-  }
-  text {
-    fill: #fafafa;
-  }
-  @media (prefers-color-scheme: dark) {
-    rect {
-      fill: #fafafa;
-    }
-    text {
-      fill: #111;
-    }
-  }
-  </style>
-  <rect width="32" height="32" rx="7" />
-  <text
-    x="16"
-    y="22.5"
-    text-anchor="middle"
-    font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
-    font-size="19"
-    font-weight="600"
-    >d</text
-  >
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8cc3d" />
+      <stop offset="38%" stop-color="#ebd17c" />
+      <stop offset="62%" stop-color="#67a1e6" />
+      <stop offset="100%" stop-color="#246ad1" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.26" />
+      <stop offset="36%" stop-color="#fff" stop-opacity="0" />
+      <stop offset="52%" stop-color="#fff" stop-opacity="0.3" />
+      <stop offset="72%" stop-color="#000" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.8"
+        numOctaves="3"
+        seed="2"
+        result="noise"
+      />
+      <feColorMatrix type="saturate" values="0" in="noise" />
+    </filter>
+    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b3446" />
+      <stop offset="100%" stop-color="#19202e" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#bg)" />
+  <rect width="64" height="64" fill="url(#sheen)" />
+  <circle cx="32" cy="32" r="11.2" fill="url(#fg)" />
+  <path
+    d="M52.16 25.45A21.2 21.2 0 1 1 38.55 11.84"
+    fill="none"
+    stroke="url(#fg)"
+    stroke-width="4.6"
+  />
+  <circle cx="47" cy="17" r="5.2" fill="url(#fg)" />
+  <rect
+    width="64"
+    height="64"
+    filter="url(#grain)"
+    opacity="0.18"
+    style="mix-blend-mode: overlay;"
+  />
 </svg>
