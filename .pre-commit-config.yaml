@@ -9,18 +9,16 @@ repos:
       - id: check-yaml
       - id: end-of-file-fixer
       - id: trailing-whitespace
-  - repo: https://github.com/lyz-code/yamlfix
-    rev: 1.19.1
+  - repo: https://github.com/owenlamont/ryl-pre-commit
+    rev: v0.30.1
     hooks:
-      - id: yamlfix
-  - repo: https://github.com/hukkin/mdformat
-    rev: 1.0.0
+      - id: ryl-format
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.4.2
     hooks:
-      - id: mdformat
-        args: [--number]
-        additional_dependencies:
-          - mdformat-frontmatter==2.1.2
-          - mdformat-gfm==1.0.0
+      - id: rumdl-check
+        args: [--fix]
+      - id: rumdl-fmt
   - repo: local
     hooks:
       - id: biome-check
